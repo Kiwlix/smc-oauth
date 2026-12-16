@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>OAuth callback</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 46rem;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    textarea {
+      box-sizing: border-box;
+      width: 100%;
+      min-height: 7rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>Authorization received</h1>
+  <p>Copy the text below into the <code>smc auth</code> prompt on your server. This page sends nothing anywhere.</p>
+  <textarea id="u" readonly></textarea>
+  <p><button type="button" id="copy">Copy</button></p>
+  <script>
+    const text = document.getElementById('u');
+    text.value = window.location.href;
+    document.getElementById('copy').addEventListener('click', () => {
+      navigator.clipboard.writeText(text.value);
+    });
+    history.replaceState(null, '', window.location.pathname);
+  </script>
+</body>
+</html>
